@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>John Raju | Digital Marketing Executive</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+    }
+
+    .nav-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      color: #fbbf24;
+    }
+
+    nav a {
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      text-decoration: none;
+      color: #9ca3af;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fbbf24;
+    }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2rem, 3vw + 1rem, 3rem);
+      margin-bottom: 1rem;
+      color: #f9fafb;
+    }
+
+    .hero-left h1 span {
+      color: #fbbf24;
+    }
+
+    .hero-left p {
+      font-size: 0.98rem;
+      color: #9ca3af;
+      max-width: 36rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary, .btn-outline {
+      border-radius: 999px;
+      padding: 0.65rem 1.5rem;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f97316, #fbbf24);
+      color: #111827;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      border-color: #4b5563;
+      color: #e5e7eb;
+      background: transparent;
+    }
+
+    .btn-outline:hover {
+      border-color: #fbbf24;
+      color: #fbbf24;
+    }
+
+    .download-btn {
+      display: inline-block;
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 600;
+      padding: 0.6rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: transform 0.2s;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-2px);
+      background: #f9a825;
+    }
+
+    .hero-right {
+      background: radial-gradient(circle at top left, #f97316 0, #111827 50%, #020617 100%);
+      border-radius: 1.5rem;
+      padding: 1.75rem;
+      border: 1px solid #1f2937;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.6);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(15,23,42,0.8);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      color: #fbbf24;
+      margin-bottom: 0.75rem;
+      border: 1px solid rgba(249, 115, 22, 0.3);
+    }
+
+    .hero-card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-card-text {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 1rem;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .metric {
+      background: rgba(15,23,42,0.95);
+      border-radius: 0.9rem;
+      padding: 0.7rem 0.8rem;
+      border: 1px solid #1f2937;
+      font-size: 0.75rem;
+    }
+
+    .metric span {
+      display: block;
+    }
+
+    .metric .metric-number {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 0.75rem;
+      color: #f9fafb;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      margin-bottom: 1.75rem;
+      max-width: 36rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 1.25rem;
+      padding: 1.25rem;
+      border: 1px solid #1f2937;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+      color: #f9fafb;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #9ca3af;
+      margin-bottom: 0.7rem;
+    }
+
+    .pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #d1d5db;
+      margin-right: 0.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    form {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin-bottom: 0.15rem;
+      display: inline-block;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 0.75rem;
+      border: 1px solid #374151;
+      background: #020617;
+      color: #e5e7eb;
+      font-size: 0.9rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #fbbf24;
+      box-shadow: 0 0 0 1px rgba(251,191,36,0.3);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-info {
+      font-size: 0.9rem;
+      color: #9ca3af;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-highlight {
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    footer {
+      border-top: 1px solid #1f2937;
+      padding: 1rem 1.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2.5rem;
+      }
+
+      nav {
+        display: none;
+      }
+
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">John Raju</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main id="home" class="hero">
+    <section class="hero-left">
+      <h1>
+        Hi, I'm <span>John Raju</span> — Digital Marketing Executive.
+      </h1>
+      <p>
+        I’m a dedicated B2B Lead Generation and Email Marketing Executive helping businesses connect with the right prospects.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary">Work With Me</a>
+      </div>
+
+      <!-- DOWNLOAD CV BUTTON -->
+      <a class="download-btn" href="John-Raju-CV.pdf" download>Download CV</a>
+
+    </section>
+
+    <aside class="hero-right">
+      <div class="hero-tag">
+        <span>●</span> B2B Lead Gen & Email Campaigns
+      </div>
+      <div class="hero-card-title">Quick Highlights</div>
+      <div class="hero-card-text">
+        Targeted lead lists, high-quality outreach, and follow-up workflows that grow your pipeline.
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric">
+          <span class="metric-number">B2B</span>
+          <span>Lead Gen</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">Email</span>
+          <span>Campaigns</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">Clean</span>
+          <span>Data</span>
+        </div>
+        <div class="metric">
+          <span class="metric-number">Support</span>
+          <span>Sales Teams</span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <h2 class="section-title">About</h2>
+    <p class="section-subtitle">
+      Hello! I’m John Raju, a B2B Lead Generation and Email Marketing Executive helping
+      businesses generate more leads and scale their outreach.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Who I Am</h3>
+        <p>
+          I specialize in targeted lead generation, email campaigns, advanced research,
+          and clean database management.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Experience</h3>
+        <p>
+          Worked with Majesco & SBase Technologies delivering conversion-ready leads.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Approach</h3>
+        <p>
+          Detail-oriented, reliable, and performance-driven with strong outreach strategy.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section">
+    <h2 class="section-title">Services</h2>
+    <p class="section-subtitle">
+      Helping companies with professional outreach and targeted marketing campaigns.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Email Campaign Management</h3>
+        <p>End-to-end setup including sequencing, content, and reporting.</p>
+      </div>
+
+      <div class="card">
+        <h3>B2B Lead Generation</h3>
+        <p>Targeted research based on ICP to deliver clean, accurate prospects.</p>
+      </div>
+
+      <div class="card">
+        <h3>Follow-up Automation</h3>
+        <p>Smooth outreach sequences to increase response and conversion rates.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-subtitle">
+      Reach out to discuss lead generation, email campaigns, or outreach support.
+    </p>
+
+    <div class="contact-grid">
+      <form>
+        <div>
+          <label>Name</label>
+          <input type="text" placeholder="Your name" />
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input type="email" placeholder="your@email.com" />
+        </div>
+
+        <div>
+          <label>Message</label>
+          <textarea placeholder="Tell me about your requirement"></textarea>
+        </div>
+
+        <button class="btn-primary" type="button">
+          Send Message (Static for now)
+        </button>
+      </form>
+
+      <div class="contact-info">
+        <p><span class="contact-highlight">Email:</span> B.Johnraju@outlook.com</p>
+        <p><span class="contact-highlight">Phone:</span> 7993082258</p>
+        <p><span class="contact-highlight">Location:</span> Hyderabad, India</p>
+
+        <!-- LinkedIn Added -->
+        <p>
+          <span class="contact-highlight">LinkedIn:</span>
+          <a href="https://www.linkedin.com/in/john-raju-b-26104b27a/" target="_blank" style="color:#fbbf24;">
+            View Profile
+          </a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> John Raju. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
